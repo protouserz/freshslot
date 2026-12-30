@@ -1,0 +1,57 @@
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "REPLACE_WITH_PARTNERS_CLIENT_ID"
+name = "FreshSlot"
+application_url = "https://your-production-domain.com"
+embedded = true
+handle = "freshslot"
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/subscriptions_update"
+  topics = [ "app_subscriptions/update" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/orders/create"
+  topics = [ "orders/create" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/orders/cancelled"
+  topics = [ "orders/cancelled" ]
+
+[access_scopes]
+scopes = "read_products,read_orders"
+
+[pos]
+embedded = false
+
+[auth]
+redirect_urls = [
+  "https://your-production-domain.com/auth/callback",
+  "https://your-production-domain.com/auth/shopify/callback"
+]
+
+[app_proxy]
+url = "https://your-production-domain.com/app-proxy"
+subpath = "freshslot"
+prefix = "apps"
+
+[network_access]
+allowed_sources = []

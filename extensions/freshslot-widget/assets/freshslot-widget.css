@@ -1,0 +1,424 @@
+.freshslot-widget {
+  --fs-brand: #0d7a5f;
+  --fs-brand-light: #e8f5f0;
+  --fs-brand-dark: #065a44;
+  --fs-border: #dfe6e3;
+  --fs-text: #1a2e28;
+  --fs-muted: #5c7168;
+  --fs-radius: 14px;
+  font-family: inherit;
+  margin: 1.25rem 0;
+  color: var(--fs-text);
+}
+
+.freshslot-widget__inner {
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  background: linear-gradient(180deg, #fafffe 0%, #fff 100%);
+  box-shadow: 0 2px 12px rgba(13, 122, 95, 0.08);
+  overflow: hidden;
+}
+
+.freshslot-widget__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  background: var(--fs-brand-light);
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.freshslot-widget__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.freshslot-widget__brand {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fs-brand);
+}
+
+.freshslot-widget__title {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--fs-text);
+}
+
+.freshslot-widget__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--fs-muted);
+}
+
+.freshslot-widget__body {
+  padding: 1.15rem;
+}
+
+.freshslot-widget__loading,
+.freshslot-widget__empty {
+  margin: 0;
+  color: var(--fs-muted);
+  font-size: 0.9rem;
+}
+
+.freshslot-widget--ready .freshslot-widget__loading {
+  display: none;
+}
+
+.freshslot-widget__section-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fs-muted);
+}
+
+/* Fulfillment mode tabs */
+.freshslot-widget__modes {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: #f1f5f3;
+  border: 1px solid var(--fs-border);
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.freshslot-widget__mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.38rem 0.85rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fs-muted);
+  cursor: pointer;
+}
+
+.freshslot-widget__mode-btn--selected {
+  background: #fff;
+  color: var(--fs-brand-dark);
+  box-shadow: 0 1px 4px rgba(13, 122, 95, 0.16);
+}
+
+/* Date buttons */
+.freshslot-widget__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.freshslot-widget__date-btn {
+  appearance: none;
+  border: 2px solid var(--fs-border);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fs-text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.freshslot-widget__date-btn:hover {
+  border-color: var(--fs-brand);
+}
+
+.freshslot-widget__date-btn--selected {
+  border-color: var(--fs-brand);
+  background: var(--fs-brand-light);
+  color: var(--fs-brand-dark);
+}
+
+/* Calendar layout */
+.freshslot-widget__cal-month {
+  margin-bottom: 1rem;
+}
+
+.freshslot-widget__cal-month-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--fs-text);
+}
+
+.freshslot-widget__cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.freshslot-widget__cal-weekday {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--fs-muted);
+  text-transform: uppercase;
+}
+
+.freshslot-widget__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.freshslot-widget__cal-empty {
+  min-height: 46px;
+}
+
+.freshslot-widget__cal-day {
+  appearance: none;
+  min-height: 46px;
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.2rem 0.15rem;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  color: var(--fs-text);
+  cursor: pointer;
+}
+
+.freshslot-widget__cal-day:hover:not(.freshslot-widget__cal-day--disabled) {
+  border-color: var(--fs-brand);
+}
+
+.freshslot-widget__cal-day--selected {
+  border-color: var(--fs-brand);
+  background: var(--fs-brand-light);
+  color: var(--fs-brand-dark);
+}
+
+.freshslot-widget__cal-day--disabled {
+  background: #f8faf9;
+  color: #b4c3bc;
+  cursor: default;
+}
+
+.freshslot-widget__cal-num {
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.freshslot-widget__cal-spots {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--fs-muted);
+  line-height: 1.1;
+}
+
+/* Time slots */
+.freshslot-widget__slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.freshslot-widget__slot-btn {
+  appearance: none;
+  border: 1px solid var(--fs-border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--fs-text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.freshslot-widget__slot-btn:hover:not(:disabled) {
+  border-color: var(--fs-brand);
+}
+
+.freshslot-widget__slot-btn--selected {
+  background: var(--fs-brand);
+  border-color: var(--fs-brand);
+  color: #fff;
+}
+
+.freshslot-widget__slot-btn--disabled,
+.freshslot-widget__slot-btn:disabled {
+  opacity: 0.42;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.freshslot-widget__capacity {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--fs-muted);
+}
+
+.freshslot-widget__error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.freshslot-widget__body .freshslot-widget__slots {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .freshslot-widget__date-btn {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.78rem;
+  }
+  .freshslot-widget__cal-day {
+    min-height: 42px;
+  }
+  .freshslot-widget__cal-spots {
+    display: none;
+  }
+}
+
+/* New competitor-parity UI: countdown, postal check, pause, next available */
+.freshslot-widget__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.freshslot-widget__countdown {
+  margin: 0 0 0.85rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.freshslot-widget__next {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--fs-muted);
+}
+
+.freshslot-widget__next strong {
+  color: var(--fs-brand-dark);
+}
+
+.freshslot-widget__notice {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.8rem;
+}
+
+.freshslot-widget__paused {
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.freshslot-widget__paused-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #92400e;
+}
+
+.freshslot-widget__paused-date {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #92400e;
+}
+
+.freshslot-widget__postal {
+  margin-bottom: 0.75rem;
+}
+
+.freshslot-widget__postal-row {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.freshslot-widget__postal-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--fs-text);
+  background: #fff;
+}
+
+.freshslot-widget__postal-input:focus {
+  outline: 2px solid var(--fs-brand);
+  outline-offset: 1px;
+  border-color: var(--fs-brand);
+}
+
+.freshslot-widget__postal-btn {
+  appearance: none;
+  border: 1px solid var(--fs-brand);
+  border-radius: 10px;
+  background: var(--fs-brand);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.freshslot-widget__postal-msg {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--fs-muted);
+}
+
+.freshslot-widget__postal-msg--error {
+  color: #b91c1c;
+}
+
+.freshslot-widget__postal-applied {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--fs-muted);
+}
+
+.freshslot-widget__postal-change {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--fs-brand-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}

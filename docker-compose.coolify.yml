@@ -1,0 +1,40 @@
+# FreshSlot — Hetzner + Coolify deployment (Docker Compose resource).
+# Set the four required variables (SHOPIFY_API_KEY, SHOPIFY_API_SECRET,
+# SHOPIFY_APP_URL, optional SUPPORT_EMAIL) in Coolify's Environment tab.
+# SQLite persists in the freshslot_data volume mounted at /data.
+services:
+  freshslot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATABASE_URL: file:/data/production.sqlite
+      SCOPES: read_products,read_orders
+      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY}
+      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET}
+      SHOPIFY_APP_URL: ${SHOPIFY_APP_URL}
+      SHOPIFY_BILLING_TEST: ${SHOPIFY_BILLING_TEST:-false}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-support@freshslot.app}
+    volumes:
+      - freshslot_data:/data
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((res)=>process.exit(res.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  freshslot_data:

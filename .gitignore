@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+/build/
+/dist/
+/.react-router/
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+.shopify/
+*.log
+
+.claude/
+.mcp.json

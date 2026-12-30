@@ -1,0 +1,136 @@
+{% comment %}
+  FreshSlot delivery date & time picker.
+  Add via Theme Editor → Apps → FreshSlot delivery picker.
+  Supports delivery and store pickup schedules, button or calendar layouts,
+  and live remaining-capacity badges.
+{% endcomment %}
+
+{% assign accent = block.settings.accent_color | default: '#0d7a5f' %}
+
+<div
+  id="freshslot-widget-{{ block.id }}"
+  class="freshslot-widget freshslot-widget--pending"
+  style="--fs-brand: {{ accent }};"
+  {% if product %}
+    data-product-id="gid://shopify/Product/{{ product.id }}"
+  {% endif %}
+  data-proxy-path="/apps/freshslot/slots"
+  data-heading="{{ block.settings.heading | escape }}"
+  data-subheading="{{ block.settings.subheading | escape }}"
+  data-show-times="{{ block.settings.show_time_slots }}"
+  data-fulfillment-mode="{{ block.settings.fulfillment_mode }}"
+  data-allow-mode-switch="{{ block.settings.show_mode_switch }}"
+  data-layout="{{ block.settings.layout }}"
+  data-show-capacity="{{ block.settings.show_capacity }}"
+  data-show-countdown="{{ block.settings.show_countdown }}"
+  data-show-next-available="{{ block.settings.show_next_available }}"
+>
+  <div class="freshslot-widget__inner">
+    <div class="freshslot-widget__header">
+      {% if block.settings.show_brand %}
+        <span class="freshslot-widget__icon" aria-hidden="true">🌿</span>
+      {% endif %}
+      <div>
+        {% if block.settings.show_brand %}
+          <p class="freshslot-widget__brand">FreshSlot</p>
+        {% endif %}
+        <p class="freshslot-widget__title">{{ block.settings.heading }}</p>
+        {% if block.settings.subheading != blank %}
+          <p class="freshslot-widget__subtitle">{{ block.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="freshslot-widget__body" aria-live="polite">
+      <p class="freshslot-widget__loading">{{ 'freshslot.widget.loading' | t }}</p>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'freshslot-widget.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'freshslot-widget.css' | asset_url }}">
+
+{% schema %}
+{
+  "name": "FreshSlot delivery picker",
+  "target": "section",
+  "templates": ["product", "cart"],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "When should we deliver?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Choose a date and time that works for you."
+    },
+    {
+      "type": "select",
+      "id": "fulfillment_mode",
+      "label": "Fulfillment mode",
+      "options": [
+        { "value": "auto", "label": "Auto (match my schedules)" },
+        { "value": "delivery", "label": "Local delivery only" },
+        { "value": "pickup", "label": "Store pickup only" },
+        { "value": "shipping", "label": "Shipping only" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mode_switch",
+      "label": "Show delivery / pickup switch when both are available",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Date layout",
+      "options": [
+        { "value": "buttons", "label": "Date buttons" },
+        { "value": "calendar", "label": "Calendar grid" }
+      ],
+      "default": "buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_time_slots",
+      "label": "Show time slots",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_capacity",
+      "label": "Show remaining capacity badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown to today's cutoff",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_next_available",
+      "label": "Show next available date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand",
+      "label": "Show FreshSlot brand label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#0d7a5f"
+    }
+  ]
+}
+{% endschema %}

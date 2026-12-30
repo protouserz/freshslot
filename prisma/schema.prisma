@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model DeliverySchedule {
+  id                 String   @id @default(cuid())
+  shop               String
+  title              String
+  status             String   @default("draft")
+  templateType       String   @default("custom")
+  timezone           String   @default("America/New_York")
+  operatingDays      String   @default("[1,2,3,4,5,6]")
+  cutoffTime         String   @default("11:00")
+  cutoffTimes        String   @default("{}")
+  sameDayEnabled     Boolean  @default(true)
+  prepHours          Int      @default(24)
+  dailyCapacity      Int      @default(50)
+  slotCapacity       Int      @default(0)
+  slotDurationMin    Int      @default(60)
+  slotStartHour      Int      @default(9)
+  slotEndHour        Int      @default(17)
+  bookingHorizonDays Int      @default(21)
+  fulfillmentType    String   @default("delivery")
+  locationLabel      String   @default("")
+  blackoutDates      String   @default("[]")
+  dateOverrides      String   @default("{}")
+  productIds         String   @default("[]")
+  collectionIds      String   @default("[]")
+  productOverrides   String   @default("{}")
+  postalCodeMode     String   @default("off")
+  postalCodes        String   @default("[]")
+  postalCodeMessage  String   @default("")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([shop, status])
+}
+
+model ScheduledOrder {
+  id               String   @id @default(cuid())
+  shop             String
+  scheduleId       String
+  orderId          String
+  orderName        String   @default("")
+  customerName     String   @default("")
+  totalPrice       String   @default("")
+  currencyCode     String   @default("")
+  lineItemsSummary String   @default("")
+  fulfillmentType  String   @default("delivery")
+  status           String   @default("scheduled")
+  deliveryDate     String
+  deliverySlot     String?
+  createdAt        DateTime @default(now())
+
+  @@unique([shop, orderId])
+  @@index([shop, scheduleId, deliveryDate])
+  @@index([shop, deliveryDate, status])
+}
+
+model ShopSettings {
+  shop                 String   @id
+  billingPlan          String   @default("free")
+  pendingBillingPlan   String   @default("")
+  totalOrdersScheduled Int      @default(0)
+  onboardingDone       Boolean  @default(false)
+  dismissedSetup       Boolean  @default(false)
+  reviewPrompted       Boolean  @default(false)
+  pauseOrdersUntil     String   @default("")
+  pauseMessage         String   @default("")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}

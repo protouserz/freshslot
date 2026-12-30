@@ -1,0 +1,10 @@
+api_version = "2026-10"
+
+[[extensions]]
+type = "theme"
+name = "freshslot-widget"
+handle = "freshslot-widget"
+uid = "567abe43-0fc0-00cc-fd32-b4c5ae2f5602521a5962"
+
+[extensions.capabilities]
+block_progress = true

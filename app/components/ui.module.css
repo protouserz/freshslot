@@ -1,0 +1,16 @@
+.gridStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.priceLarge {
+  font-size: 1.75rem;
+  font-weight: 600;
+}

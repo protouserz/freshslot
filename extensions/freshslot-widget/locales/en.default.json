@@ -1,0 +1,12 @@
+{
+  "freshslot": {
+    "widget": {
+      "loading": "Loading delivery options…",
+      "heading": "Choose delivery",
+      "select_date": "Select a date",
+      "select_time": "Select a time",
+      "no_slots": "No delivery slots available right now.",
+      "remaining": "{{ count }} spots left"
+    }
+  }
+}

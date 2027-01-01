@@ -2,7 +2,7 @@
 
 client_id = "94a36158b7004350dfff0f0fe03bf55e"
 name = "FreshSlot"
-application_url = "https://freshslot.168.119.108.161.sslip.io"
+application_url = "https://freshslot.jitechnologysolutions.com"
 embedded = true
 handle = "freshslot"
 
@@ -45,12 +45,12 @@ embedded = false
 
 [auth]
 redirect_urls = [
-  "https://freshslot.168.119.108.161.sslip.io/auth/callback",
-  "https://freshslot.168.119.108.161.sslip.io/auth/shopify/callback"
+  "https://freshslot.jitechnologysolutions.com/auth/callback",
+  "https://freshslot.jitechnologysolutions.com/auth/shopify/callback"
 ]
 
 [app_proxy]
-url = "https://freshslot.168.119.108.161.sslip.io/app-proxy"
+url = "https://freshslot.jitechnologysolutions.com/app-proxy"
 subpath = "freshslot"
 prefix = "apps"
 

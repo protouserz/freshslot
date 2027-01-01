@@ -1,12 +1,13 @@
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "REPLACE_WITH_PARTNERS_CLIENT_ID"
+client_id = "94a36158b7004350dfff0f0fe03bf55e"
 name = "FreshSlot"
-application_url = "https://your-production-domain.com"
+application_url = "https://freshslot.jitechnologysolutions.com"
 embedded = true
 handle = "freshslot"
 
 [build]
+include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [webhooks]
@@ -37,19 +38,19 @@ api_version = "2026-10"
   topics = [ "orders/cancelled" ]
 
 [access_scopes]
-scopes = "read_products,read_orders"
+scopes = "read_orders,read_products"
 
 [pos]
 embedded = false
 
 [auth]
 redirect_urls = [
-  "https://your-production-domain.com/auth/callback",
-  "https://your-production-domain.com/auth/shopify/callback"
+  "https://freshslot.jitechnologysolutions.com/auth/callback",
+  "https://freshslot.jitechnologysolutions.com/auth/shopify/callback"
 ]
 
 [app_proxy]
-url = "https://your-production-domain.com/app-proxy"
+url = "https://freshslot.jitechnologysolutions.com/app-proxy"
 subpath = "freshslot"
 prefix = "apps"
 

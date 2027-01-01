@@ -14,7 +14,7 @@ Tracked against [Built for Shopify requirements](https://shopify.dev/docs/apps/l
 | Admin deep links | Pass | `AdminLink` converts `admin.shopify.com` URLs to `shopify://admin/...`; order links use `shopify://admin/orders/...` |
 | Theme app extension | Pass | `extensions/freshslot-widget` (product + cart blocks, buttons/calendar layouts, delivery/pickup switch, capacity tags) |
 | Theme block status check | Pass | `ThemeWidgetStatus` calls App Bridge `shopify.app.extensions()` / theme detection |
-| Least-privilege scopes | Pass | `read_products,read_orders` only; no customer or write scopes |
+| Least-privilege scopes | Pass | `read_products,read_orders`, plus `write_app_proxy` (required for the app proxy); no customer or order-write scopes |
 | POS embedding opt-out | Pass | `[pos] embedded = false` in both app configs |
 | No outbound network access | Pass | `[network_access] allowed_sources = []` |
 | Billing API + top-level confirmation | Pass | `app/routes/app.billing.tsx` creates subscription, stores pending plan, redirects via `auth.exit-iframe.tsx` allowed-host handoff to Shopify |
@@ -22,7 +22,7 @@ Tracked against [Built for Shopify requirements](https://shopify.dev/docs/apps/l
 | Billing cancel / downgrade | Pass | Cancel active subscriptions, clear pending plan, return to Free |
 | Mandatory compliance webhooks | Pass | `webhooks.compliance.tsx` handles `customers/data_request`, `customers/redact`, `shop/redact` |
 | Uninstall cleanup | Pass | `webhooks.app.uninstalled.tsx` removes shop data + sessions |
-| Order lifecycle webhooks | Pass | `orders/create` records scheduled orders; `orders/cancelled` marks them cancelled and frees capacity; cache invalidated |
+| Order lifecycle webhooks | Implemented (pending approval) | `webhooks.orders.create.tsx` records scheduled orders; `webhooks.orders.cancelled.tsx` marks them cancelled and frees capacity. Subscriptions are declared only after Shopify approves protected customer data access; the handlers and tests are already in place. |
 | Storefront performance | Pass (hygiene) | App proxy responses cached in-memory with `Vary: Cookie`; `Cache-Control: private, max-age=15, stale-while-revalidate=30`; widget uses deferred script + schema CDN assets only |
 | Storefront API security | Pass | App proxy HMAC auth via `authenticate.public.appProxy`; production rejects unsigned `?shop=` fallback; input validation and `nosniff` headers |
 | Health checks + fix actions | Pass | `/health` route for uptime; in-app `getShopHealth` with direct fix links (create schedule, billing, app URL) |

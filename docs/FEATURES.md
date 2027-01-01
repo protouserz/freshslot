@@ -45,6 +45,7 @@ item is implemented in the codebase and covered by the test suite (`npm test`).
 ## Deferred / not shipped
 
 - [ ] Shopify Checkout Functions validation and short-lived slot holds (tracked in `docs/COMPETITORS.md` as deferred).
+- [ ] `orders/create` & `orders/cancelled` webhook subscriptions — platform-blocked pending Shopify protected customer data approval; route handlers, tests, and capacity logic ship now and the subscriptions are re-enabled after approval.
 - [ ] Delivery rate/surcharge integration via CarrierService (deferred).
 - [ ] Email/SMS reminders and Google Calendar sync (platform-blocked on extra scopes/credentials).
 - [ ] Dedicated kitchen ticket / receipt printing (deferred).

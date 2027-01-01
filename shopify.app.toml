@@ -29,16 +29,14 @@ api_version = "2026-10"
   uri = "/webhooks/app/subscriptions_update"
   topics = [ "app_subscriptions/update" ]
 
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/orders/create"
-  topics = [ "orders/create" ]
-
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/orders/cancelled"
-  topics = [ "orders/cancelled" ]
+  # Order webhooks (orders/create, orders/cancelled) are temporarily omitted
+  # because subscribing to topics with protected customer data requires
+  # Shopify approval (Partner Dashboard -> API access -> Protected customer
+  # data). Re-add these subscriptions once approved; the route handlers in
+  # app/routes/webhooks.orders.*.tsx remain implemented and tested.
 
 [access_scopes]
-scopes = "read_orders,read_products"
+scopes = "read_orders,read_products,write_app_proxy"
 
 [pos]
 embedded = false

@@ -58,7 +58,7 @@ Coolify can access the repo via a GitHub App / deploy key or a public repo.
    | `SHOPIFY_API_KEY` | from `shopify.app.freshslot.toml` / Partner dashboard | required |
    | `SHOPIFY_API_SECRET` | Partner dashboard client secret | required, secret |
    | `SHOPIFY_APP_URL` | `https://freshslot.yourdomain.com` | public HTTPS URL, no trailing slash |
-   | `SCOPES` | `read_products,read_orders` | matches app config |
+   | `SCOPES` | `read_products,read_orders,write_app_proxy` | matches app config |
    | `DATABASE_URL` | `file:/data/production.sqlite` | already set in compose; keep it on `/data` |
    | `HOST` | `0.0.0.0` | already set in compose |
    | `PORT` | `3000` | Coolify routes the domain to container port 3000 |

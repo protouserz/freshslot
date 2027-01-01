@@ -27,7 +27,7 @@ fly volumes create freshslot_data --size 1 -a freshslot -y
 fly secrets set \
   SHOPIFY_API_KEY=your_key \
   SHOPIFY_API_SECRET=your_secret \
-  SCOPES=read_products,read_orders \
+  SCOPES=read_products,read_orders,write_app_proxy \
   SHOPIFY_APP_URL=https://freshslot.fly.dev \
   DATABASE_URL=file:/data/production.sqlite \
   -a freshslot
@@ -41,7 +41,7 @@ Set `SHOPIFY_BILLING_TEST=false` (or omit it) in production so real Shopify char
 
 1. Build: `npm run build`
 2. Start: `npm run docker-start` (runs `prisma migrate deploy`, then serves the build)
-3. Required env vars: `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, `SCOPES=read_products,read_orders`, `DATABASE_URL`
+3. Required env vars: `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, `SCOPES=read_products,read_orders,write_app_proxy`, `DATABASE_URL`
 4. **Persistent storage required** — Render's free tier has an ephemeral filesystem (the SQLite DB resets on redeploy/restart). Use a paid Render disk, Fly volume, Railway volume, or a host with persistent disk.
 
 ## Step 2 — Finish Shopify app configuration
@@ -57,8 +57,13 @@ Set `SHOPIFY_BILLING_TEST=false` (or omit it) in production so real Shopify char
    - `app/scopes_update` → `/webhooks/app/scopes_update`
    - `app/uninstalled` → `/webhooks/app/uninstalled`
    - `app_subscriptions/update` → `/webhooks/app/subscriptions_update`
-   - `orders/create` → `/webhooks/orders/create`
-   - `orders/cancelled` → `/webhooks/orders/cancelled`
+   - `app/subscriptions_update` → `/webhooks/app/subscriptions_update`
+   - Order lifecycle webhooks (`orders/create` → `/webhooks/orders/create`,
+     `orders/cancelled` → `/webhooks/orders/cancelled`) are implemented but
+     their subscriptions are commented out in the TOML pending Shopify
+     approval for **protected customer data** (Partner Dashboard → App →
+     API access → Protected customer data access). After approval, uncomment
+     them in `shopify.app.toml` and run `npm run deploy` again.
 5. Confirm the app proxy: prefix `apps`, subpath `freshslot` (storefront URL `/apps/freshslot/slots`).
 6. Deploy config + theme extension:
 
@@ -66,7 +71,7 @@ Set `SHOPIFY_BILLING_TEST=false` (or omit it) in production so real Shopify char
 npm run deploy
 ```
 
-7. Settings that must match production env: scopes `read_products,read_orders`.
+7. Settings that must match production env: scopes `read_products,read_orders,write_app_proxy` (`write_app_proxy` is required because the app declares an app proxy).
 
 ## Step 3 — Manual QA before submission
 

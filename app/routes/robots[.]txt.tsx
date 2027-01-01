@@ -1,5 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 
+// Public crawler policy, served at GET /robots.txt.
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const origin = (
     process.env.SHOPIFY_APP_URL || new URL(request.url).origin

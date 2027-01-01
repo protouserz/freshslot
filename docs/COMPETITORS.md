@@ -5,6 +5,50 @@ and vendor feature pages for Readyby, Pickeasy, Bird (Pickup & Delivery Date),
 OrderRules, TruBytes Delivery Date Manager, and SUNNY Delivery Date & Pickup
 (plus cross-checks with Bloom, Zapiet, Stellar, and Buunto comparisons).
 
+## Sources
+
+- Readyby — Shopify App Store listing: https://apps.shopify.com/readyby
+- Pickeasy Delivery Date & Pickup — https://apps.shopify.com/pickeasy-delivery-date-pickup
+- Bird (Pickup & Delivery Date) — https://apps.shopify.com/bird-pickup-delivery-date
+- OrderRules — https://apps.shopify.com/order-rules
+- SUNNY Delivery Date & Pickup — https://apps.shopify.com/sunny-delivery-date-pickup
+- TruBytes Delivery Date Manager — https://apps.shopify.com/delivery-date-manager
+
+## Customer complaints & pain points found in public reviews
+
+Across public App Store reviews and Shopify Community threads for these apps,
+recurring complaints / pain points include:
+
+- **Pricing jumps quickly with locations or add-ons** — merchants with more than
+  one pickup location are forced into higher tiers or per-location fees.
+- **Widget does not match the store theme** — default styling looks out of place,
+  and custom CSS breaks on theme updates.
+- **Overbooking despite capacity rules** — customers hold an old date tab and
+  check out after a slot is full; merchants want stronger stale-date handling.
+- **Confusing product-vs-schedule rule precedence** — shop owners struggle to
+  predict which rule wins when a product is in multiple collections.
+- **Postal/ZIP rules are rigid** — many apps only support full postcodes, not
+  prefix wildcards, so merchants maintain long lists by hand.
+- **Vacation mode is missing or hard to find** — merchants need a quick
+  store-wide pause with a customer message for holidays and sick days.
+- **Slow support / setup friction** — small food businesses want a five-minute
+  setup and clear documentation.
+
+## Per-gap decisions
+
+| Gap / complaint | Decision | Rationale |
+|---|---|---|
+| Location-tiered / add-on pricing | **Ship now** — flat $9.99 Pro with unlimited schedules + targeting | Removes the main pricing complaint |
+| Theme-mismatched widget / stale-date overbooking risk | **Ship now** — theme-inheriting widget, live capacity badges, 60s auto-refresh + re-pick | Partial mitigation; full checkout lock below |
+| Product vs collection precedence confusion | **Ship now** — deterministic specificity ranking (product > collection > schedule) with admin explanation | Reduces support burden |
+| Rigid postal/ZIP rules | **Ship now** — allowlist/blocklist + `prefix*` wildcards + widget postal checker | Common local-delivery need |
+| Vacation / pause mode | **Ship now** — dashboard pause through date with customer message | Low effort, high merchant satisfaction |
+| Checkout-enforced validation (Shopify Function) + slot holds | **Deferred** — documented as next competitive gap | Requires checkout extensibility work and cross-slot inventory modeling |
+| Delivery rates/surcharges by zone or slot | **Deferred** — no CarrierService integration in this pass | Needs live shipping-rate plumbing |
+| Email/SMS reminders, calendar sync, POS pickup | **Platform-blocked / deferred** — needs extra scopes and external credentials | Out of scope for a lightweight app |
+| Kitchen ticket / receipt printing | **Deferred** — print-friendly orders table covers basics today | Dedicated printer integration needs merchant hardware research |
+| Storefront widget localization | **Ship now** — app-wide 36-language catalogs with RTL and locale negotiation | Matches the App Factory localization baseline |
+
 ## Positioning
 
 FreshSlot competes in **Shopify delivery & pickup date/time scheduling** for

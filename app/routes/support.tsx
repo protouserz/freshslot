@@ -1,32 +1,35 @@
+import { renderLegalPage } from "../utils/legal-page.server";
+
 export const loader = async () => {
   const email =
-    process.env.SUPPORT_EMAIL?.trim() || "support@freshslot.app";
+    process.env.SUPPORT_EMAIL?.trim() || "support@jitechnologysolutions.com";
 
-  return new Response(
-    `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FreshSlot Support</title>
-  <style>
-    body { font-family: Inter, system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1.5rem; color: #1a2e28; line-height: 1.6; }
-    h1 { color: #0d7a5f; }
-    a { color: #0d7a5f; }
-  </style>
-</head>
-<body>
-  <h1>FreshSlot Support</h1>
-  <p>Need help with delivery schedules, cutoff times, or the theme picker?</p>
-  <p>Email us at <a href="mailto:${email}">${email}</a>.</p>
-  <p>We typically respond within one business day.</p>
-</body>
-</html>`,
-    {
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=3600",
-      },
-    },
-  );
+  return renderLegalPage({
+    title: "FreshSlot Support",
+    description:
+      "Get help with FreshSlot delivery schedules, cutoff times, capacity limits, and the storefront delivery picker.",
+    active: "support",
+    bodyHtml: `
+  <p class="updated">We typically respond within one business day.</p>
+  <p>Need help with delivery schedules, cutoff times, capacity limits, postal zones, or the FreshSlot theme picker? We are here to help.</p>
+
+  <h2>Contact us</h2>
+  <p>Email <a href="mailto:${email}">${email}</a> with your shop domain and a short description of the issue. Screenshots or the affected order number help us resolve things faster.</p>
+
+  <h2>Quick fixes</h2>
+  <ul>
+    <li><strong>Picker not showing:</strong> In Shopify admin, open Online Store → Themes → Customize and add the <em>FreshSlot delivery picker</em> block to the product or cart template.</li>
+    <li><strong>No dates available:</strong> Check store-wide pause mode, blackout dates, closed weekdays, booking horizon, and postal-code delivery rules.</li>
+    <li><strong>Want to change plans:</strong> Open FreshSlot → Billing in your Shopify admin to upgrade to Pro or cancel at any time.</li>
+    <li><strong>Need to uninstall:</strong> Remove FreshSlot from Apps in Shopify admin. Your schedules and order data are cleaned up automatically.</li>
+  </ul>
+
+  <h2>Helpful links</h2>
+  <ul>
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms of Service</a></li>
+    <li><a href="/">FreshSlot home</a></li>
+  </ul>
+`,
+  });
 };
